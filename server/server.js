@@ -52,8 +52,16 @@ app.use("/api/notifications", notificationRoutes);
 app.use("/api/feedback", feedbackRoutes);
 app.use("/api/chat", chatRoutes);
 
+// Serve static files from the React frontend app
+app.use(express.static(path.join(__dirname, "../client/dist")));
+
 app.get("/", (req, res) => {
-    res.send("RescueBite API Running...");
+    const indexPath = path.join(__dirname, "../client/dist/index.html");
+    if (require('fs').existsSync(indexPath)) {
+        res.sendFile(indexPath);
+    } else {
+        res.send("RescueBite API Running... (Frontend build not found)");
+    }
 });
 
 // Global Error Handler
