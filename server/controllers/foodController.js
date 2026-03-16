@@ -6,15 +6,18 @@ const Audit = require("../models/Audit");
 // Create Food Listing
 exports.createFood = async (req, res) => {
     try {
-        const { foodType, quantity, preparationTime, pickupLocation, description } = req.body;
+        const { title, quantity, location, description, expiryTime, foodType, packagingType } = req.body;
 
         const food = await Food.create({
-            donorId: req.user.id,
-            foodType,
+            donor: req.user.id,
+            title,
             quantity,
-            preparationTime,
-            pickupLocation,
+            location,
             description,
+            expiryTime,
+            foodType,
+            packagingType,
+            image: req.file ? `/uploads/${req.file.filename}` : null,
         });
 
         // Notify all NGOs

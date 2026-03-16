@@ -6,6 +6,22 @@ const foodSchema = new mongoose.Schema(
         quantity: String,
         location: String,
         description: String,
+        image: {
+            type: String,
+            default: null,
+        },
+        foodType: {
+            type: String, // e.g., cooked, raw, packed
+            default: "cooked",
+        },
+        packagingType: {
+            type: String,
+            default: null,
+        },
+        expiryTime: {
+            type: Date,
+            default: null,
+        },
 
         status: {
             type: String,
@@ -23,6 +39,14 @@ const foodSchema = new mongoose.Schema(
             ref: "User",
             default: null,
         },
+        latitude: {
+            type: Number,
+            default: null
+        },
+        longitude: {
+            type: Number,
+            default: null
+        }
     },
     { timestamps: true }
 );

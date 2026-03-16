@@ -28,6 +28,19 @@ const userSchema = new mongoose.Schema(
             enum: ["Donor", "NGO", "Admin"],
             default: "Donor",
         },
+        // Role-Specific Optional Fields
+        organizationName: {
+            type: String,
+            default: null,
+        },
+        businessType: {
+            type: String, // Restaurant, Hotel, Event, Individual etc.
+            default: null,
+        },
+        proofOfRegistration: {
+            type: String, // NGO tax id / pan number / registration link
+            default: null,
+        },
     },
     { timestamps: true }
 );
